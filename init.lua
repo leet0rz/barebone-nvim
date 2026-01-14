@@ -228,7 +228,7 @@ require("lazy").setup({
         config = function()
             -- ENABLES THIS IF USING WINDOWS:
             -- require('nvim-treesitter.install').compilers = { 'zig' }
-            require('nvim-treesitter.configs').setup {
+            require('nvim-treesitter.config').setup {
                 ensure_installed = { 'c', 'lua', 'vim', 'vimdoc', 'query' },
                 -- Install parsers synchronously (only applied to `ensure_installed`)
                 sync_install = false,
@@ -267,7 +267,6 @@ require("lazy").setup({
     {
         'neovim/nvim-lspconfig',
         config = function()
-            local lspconfig = require('lspconfig')
             local capabilities = vim.lsp.protocol.make_client_capabilities()
 
             local custom_attach = function(client, bufnr)
@@ -277,7 +276,7 @@ require("lazy").setup({
             -- █░░ █░█ ▄▀█ ▄▄ █░░ ▄▀█ █▄░█ █▀▀ █░█ ▄▀█ █▀▀ █▀▀ ▄▄ █▀ █▀▀ █▀█ █░█ █▀▀ █▀█
             -- █▄▄ █▄█ █▀█ ░░ █▄▄ █▀█ █░▀█ █▄█ █▄█ █▀█ █▄█ ██▄ ░░ ▄█ ██▄ █▀▄ ▀▄▀ ██▄ █▀▄
             --0=============================================================================================0
-            lspconfig.lua_ls.setup ({
+            vim.lsp.config('lua-ls', {
                 on_attach = custom_attach,
                 capabilities = capabilities,
                 settings = {
@@ -300,7 +299,7 @@ require("lazy").setup({
                 },
             })
             -- new server goes here:
-            -- lspconfig.SERVER.setup({
+            -- vim.lsp.config(SERVER, {
             --    on_attach = custom_attach,
             --    capabilities = capabilities
             --    COPY PASTE SERVER SETTINGS HERE

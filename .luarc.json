@@ -1,0 +1,13 @@
+{
+  "$schema": "https://raw.githubusercontent.com/sumneko/vscode-lua/master/setting/schema.json",
+  "workspace.library": [
+    // neovim runtime
+    "/usr/share/nvim/runtime/lua",
+    "/opt/nvim-linux-x86_64/share/nvim/runtime/",
+    // Add your own runtime directory if the last two lines don't work.
+    // You can run `:lua print(vim.env.VIMRUNTIME)` inside neovim to find where
+    // this is on your computer.
+
+    "~/.local/share/nvim/lazy/lazy.nvim/lua"
+  ]
+}
