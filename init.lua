@@ -299,7 +299,7 @@ require("lazy").setup({
                 },
             })
             -- new server goes here:
-            -- lspconfig.SERVER.setup({
+            -- vim.lsp.config(SERVER, {
             --    on_attach = custom_attach,
             --    capabilities = capabilities
             --    COPY PASTE SERVER SETTINGS HERE
