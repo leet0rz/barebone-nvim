@@ -267,7 +267,6 @@ require("lazy").setup({
     {
         'neovim/nvim-lspconfig',
         config = function()
-            local lspconfig = require('lspconfig')
             local capabilities = vim.lsp.protocol.make_client_capabilities()
 
             local custom_attach = function(client, bufnr)
@@ -277,7 +276,7 @@ require("lazy").setup({
             -- █░░ █░█ ▄▀█ ▄▄ █░░ ▄▀█ █▄░█ █▀▀ █░█ ▄▀█ █▀▀ █▀▀ ▄▄ █▀ █▀▀ █▀█ █░█ █▀▀ █▀█
             -- █▄▄ █▄█ █▀█ ░░ █▄▄ █▀█ █░▀█ █▄█ █▄█ █▀█ █▄█ ██▄ ░░ ▄█ ██▄ █▀▄ ▀▄▀ ██▄ █▀▄
             --0=============================================================================================0
-            lspconfig.lua_ls.setup ({
+            vim.lsp.config('lua-ls', {
                 on_attach = custom_attach,
                 capabilities = capabilities,
                 settings = {
